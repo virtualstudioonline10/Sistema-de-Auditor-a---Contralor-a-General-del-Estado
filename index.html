@@ -1,0 +1,570 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Auditoría - Contraloría General del Estado</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Authentication Screen -->
+    <div class="auth-container" id="authContainer">
+        <div class="auth-background">
+            <div class="auth-overlay"></div>
+            <div class="auth-content">
+                <div class="auth-header">
+                    <div class="auth-logo">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h1>CONTRALORÍA GENERAL DEL ESTADO</h1>
+                    <h2>ESTADO PLURINACIONAL DE BOLIVIA</h2>
+                    <p>Sistema de Auditoría Gubernamental</p>
+                </div>
+
+                <!-- Login Form -->
+                <div class="auth-form-container" id="loginForm">
+                    <div class="auth-form">
+                        <h3>Iniciar Sesión</h3>
+                        <form id="loginFormElement" onsubmit="return authSystem.login(event)">
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <i class="fas fa-user"></i>
+                                    <input type="text" name="username" placeholder="Usuario" required autocomplete="username">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <i class="fas fa-lock"></i>
+                                    <input type="password" name="password" placeholder="Contraseña" required autocomplete="current-password">
+                                    <button type="button" class="toggle-password" onclick="authSystem.togglePassword(this)">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="remember">
+                                    <span class="checkmark"></span>
+                                    Recordar sesión
+                                </label>
+                            </div>
+                            <button type="submit" class="btn-auth btn-primary" id="loginButton">
+                                <i class="fas fa-sign-in-alt"></i>
+                                Iniciar Sesión
+                            </button>
+                        </form>
+                        <div class="auth-footer">
+                            <p>¿No tienes una cuenta? 
+                                <a href="#" onclick="authSystem.showRegisterForm()">Regístrate aquí</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Register Form -->
+                <div class="auth-form-container hidden" id="registerForm">
+                    <div class="auth-form">
+                        <h3>Crear Cuenta</h3>
+                        <form id="registerFormElement" onsubmit="return authSystem.register(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <div class="input-group">
+                                        <i class="fas fa-user"></i>
+                                        <input type="text" name="firstName" placeholder="Nombres" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="input-group">
+                                        <i class="fas fa-user"></i>
+                                        <input type="text" name="lastName" placeholder="Apellidos" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <i class="fas fa-id-card"></i>
+                                    <input type="text" name="username" placeholder="Nombre de usuario" required minlength="4" maxlength="20">
+                                </div>
+                                <small class="form-help">Mínimo 4 caracteres, solo letras, números y guiones</small>
+                            </div>
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <i class="fas fa-envelope"></i>
+                                    <input type="email" name="email" placeholder="Correo electrónico" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <i class="fas fa-briefcase"></i>
+                                    <select name="role" required>
+                                        <option value="">Seleccionar cargo</option>
+                                        <option value="auditor_senior">Auditor Senior</option>
+                                        <option value="auditor_junior">Auditor Junior</option>
+                                        <option value="supervisor">Supervisor de Auditoría</option>
+                                        <option value="coordinador">Coordinador de Área</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <i class="fas fa-certificate"></i>
+                                    <input type="text" name="license" placeholder="Matrícula Profesional" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <div class="input-group">
+                                        <i class="fas fa-lock"></i>
+                                        <input type="password" name="password" placeholder="Contraseña" required minlength="8">
+                                        <button type="button" class="toggle-password" onclick="authSystem.togglePassword(this)">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="input-group">
+                                        <i class="fas fa-lock"></i>
+                                        <input type="password" name="confirmPassword" placeholder="Confirmar contraseña" required minlength="8">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="password-strength" id="passwordStrength">
+                                <div class="strength-bar">
+                                    <div class="strength-fill"></div>
+                                </div>
+                                <span class="strength-text">Ingresa una contraseña</span>
+                            </div>
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="acceptTerms" required>
+                                    <span class="checkmark"></span>
+                                    Acepto los <a href="#" onclick="authSystem.showTermsModal()">términos y condiciones</a>
+                                </label>
+                            </div>
+                            <button type="submit" class="btn-auth btn-primary" id="registerButton">
+                                <i class="fas fa-user-plus"></i>
+                                Crear Cuenta
+                            </button>
+                        </form>
+                        <div class="auth-footer">
+                            <p>¿Ya tienes una cuenta? 
+                                <a href="#" onclick="authSystem.showLoginForm()">Inicia sesión aquí</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div class="app-container" id="appContainer" style="display: none;">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Auditoría CGE</span>
+                </div>
+                <button class="toggle-btn" id="toggleSidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item active" data-tab="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </li>
+                <li class="nav-item" data-tab="planning">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Planificación</span>
+                </li>
+                <li class="nav-item" data-tab="critical-areas">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Áreas Críticas</span>
+                </li>
+                <li class="nav-item" data-tab="risk-assessment">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Evaluación de Riesgos</span>
+                </li>
+                <li class="nav-item" data-tab="internal-control">
+                    <i class="fas fa-cog"></i>
+                    <span>Control Interno</span>
+                </li>
+                <li class="nav-item" data-tab="reports">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Informes</span>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout" onclick="authSystem.logout()" title="Cerrar Sesión">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Cerrar Sesión</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <div class="config-buttons">
+                        <button class="btn btn-sm btn-secondary" onclick="auditApp.showCompanyConfigModal()" title="Configurar Empresa">
+                            <i class="fas fa-building"></i>
+                        </button>
+                        <button class="btn btn-sm btn-secondary" onclick="auditApp.showAuditorConfigModal()" title="Configurar Auditor">
+                            <i class="fas fa-user-cog"></i>
+                        </button>
+                        <button class="btn btn-sm btn-info" onclick="auditApp.showDataManagementModal()" title="Gestión de Datos">
+                            <i class="fas fa-database"></i>
+                        </button>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="user-details">
+                            <span class="user-name" id="currentUserName">Usuario</span>
+                            <small class="user-role" id="currentUserRole">Auditor</small>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Tab -->
+            <section class="tab-content active" id="dashboard">
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Estado General</h3>
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="stat">
+                                <span class="stat-value">5</span>
+                                <span class="stat-label">Auditorías Activas</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">12</span>
+                                <span class="stat-label">Áreas Identificadas</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">8</span>
+                                <span class="stat-label">Riesgos Alto</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Progreso Semanal</h3>
+                            <i class="fas fa-calendar-week"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="progress-item">
+                                <span>Planificación</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 85%"></div>
+                                </div>
+                                <span>85%</span>
+                            </div>
+                            <div class="progress-item">
+                                <span>Evaluación</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 65%"></div>
+                                </div>
+                                <span>65%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Alertas Recientes</h3>
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="alert-item">
+                                <i class="fas fa-exclamation-triangle text-warning"></i>
+                                <span>Nuevo riesgo identificado en Tesorería</span>
+                                <small>hace 2 horas</small>
+                            </div>
+                            <div class="alert-item">
+                                <i class="fas fa-check-circle text-success"></i>
+                                <span>Matriz de riesgos actualizada</span>
+                                <small>hace 1 día</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Planning Tab -->
+            <section class="tab-content" id="planning">
+                <div class="section-header">
+                    <h2>Planificación de Auditoría</h2>
+                    <button class="btn btn-primary" onclick="planningModule.showNewAuditModal()">
+                        <i class="fas fa-plus"></i> Nueva Auditoría
+                    </button>
+                </div>
+
+                <div class="planning-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Auditorías Planificadas</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="audit-list" id="auditList">
+                                <!-- Auditorías se cargan dinámicamente -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Cronograma</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="timeline" id="auditTimeline">
+                                <!-- Timeline se carga dinámicamente -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Critical Areas Tab -->
+            <section class="tab-content" id="critical-areas">
+                <div class="section-header">
+                    <h2>Matriz de Áreas Críticas</h2>
+                    <button class="btn btn-primary" onclick="criticalAreasModule.showNewAreaModal()">
+                        <i class="fas fa-plus"></i> Agregar Área
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div class="card-content">
+                        <div class="table-container">
+                            <table class="data-table" id="criticalAreasTable">
+                                <thead>
+                                    <tr>
+                                        <th>Área/Proceso</th>
+                                        <th>Nivel de Riesgo</th>
+                                        <th>Impacto</th>
+                                        <th>Probabilidad</th>
+                                        <th>Puntuación</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="criticalAreasTableBody">
+                                    <!-- Datos se cargan dinámicamente -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Risk Assessment Tab -->
+            <section class="tab-content" id="risk-assessment">
+                <div class="section-header">
+                    <h2>Evaluación de Riesgos</h2>
+                    <button class="btn btn-primary" onclick="riskModule.showNewRiskModal()">
+                        <i class="fas fa-plus"></i> Nuevo Riesgo
+                    </button>
+                </div>
+
+                <div class="risk-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Matriz de Riesgos</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="risk-matrix" id="riskMatrix">
+                                <!-- Matriz se genera dinámicamente -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Riesgos por Categoría</h3>
+                        </div>
+                        <div class="card-content">
+                            <canvas id="riskChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Lista de Riesgos</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="table-container">
+                            <table class="data-table" id="risksTable">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Descripción</th>
+                                        <th>Categoría</th>
+                                        <th>Probabilidad</th>
+                                        <th>Impacto</th>
+                                        <th>Nivel</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="risksTableBody">
+                                    <!-- Datos se cargan dinámicamente -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Internal Control Tab -->
+            <section class="tab-content" id="internal-control">
+                <div class="section-header">
+                    <h2>Evaluación de Control Interno</h2>
+                    <button class="btn btn-primary" onclick="controlModule.showNewControlModal()">
+                        <i class="fas fa-plus"></i> Nuevo Control
+                    </button>
+                </div>
+
+                <div class="control-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Componentes COSO</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="coso-components" id="cosoComponents">
+                                <!-- Componentes COSO se cargan dinámicamente -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Efectividad de Controles</h3>
+                        </div>
+                        <div class="card-content">
+                            <canvas id="controlChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Controles Evaluados</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="table-container">
+                            <table class="data-table" id="controlsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Control</th>
+                                        <th>Proceso</th>
+                                        <th>Tipo</th>
+                                        <th>Efectividad</th>
+                                        <th>Última Evaluación</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="controlsTableBody">
+                                    <!-- Datos se cargan dinámicamente -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Tab -->
+            <section class="tab-content" id="reports">
+                <div class="section-header">
+                    <h2>Generación de Informes</h2>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Informes Disponibles</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="report-item" onclick="reportsModule.generateReport('planning')">
+                                <i class="fas fa-file-pdf"></i>
+                                <div>
+                                    <h4>Informe de Planificación</h4>
+                                    <p>Plan anual de auditorías y cronograma</p>
+                                </div>
+                                <div class="report-actions">
+                                    <i class="fas fa-file-excel" onclick="event.stopPropagation(); reportsModule.downloadExcel('planning')" title="Descargar Excel" style="color: #10b981; margin-right: 0.5rem; cursor: pointer;"></i>
+                                    <i class="fas fa-download"></i>
+                                </div>
+                            </div>
+                            <div class="report-item" onclick="reportsModule.generateReport('critical-areas')">
+                                <i class="fas fa-file-pdf"></i>
+                                <div>
+                                    <h4>Matriz de Áreas Críticas</h4>
+                                    <p>Identificación y priorización de áreas de riesgo</p>
+                                </div>
+                                <div class="report-actions">
+                                    <i class="fas fa-file-excel" onclick="event.stopPropagation(); reportsModule.downloadExcel('critical-areas')" title="Descargar Excel" style="color: #10b981; margin-right: 0.5rem; cursor: pointer;"></i>
+                                    <i class="fas fa-download"></i>
+                                </div>
+                            </div>
+                            <div class="report-item" onclick="reportsModule.generateReport('risk-assessment')">
+                                <i class="fas fa-file-pdf"></i>
+                                <div>
+                                    <h4>Evaluación de Riesgos</h4>
+                                    <p>Análisis detallado de riesgos identificados</p>
+                                </div>
+                                <div class="report-actions">
+                                    <i class="fas fa-file-excel" onclick="event.stopPropagation(); reportsModule.downloadExcel('risk-assessment')" title="Descargar Excel" style="color: #10b981; margin-right: 0.5rem; cursor: pointer;"></i>
+                                    <i class="fas fa-download"></i>
+                                </div>
+                            </div>
+                            <div class="report-item" onclick="reportsModule.generateReport('internal-control')">
+                                <i class="fas fa-file-pdf"></i>
+                                <div>
+                                    <h4>Control Interno</h4>
+                                    <p>Evaluación de la efectividad del sistema de control</p>
+                                </div>
+                                <div class="report-actions">
+                                    <i class="fas fa-file-excel" onclick="event.stopPropagation(); reportsModule.downloadExcel('internal-control')" title="Descargar Excel" style="color: #10b981; margin-right: 0.5rem; cursor: pointer;"></i>
+                                    <i class="fas fa-download"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="modalContainer"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/planning.js"></script>
+    <script src="js/critical-areas.js"></script>
+    <script src="js/risk-assessment.js"></script>
+    <script src="js/internal-control.js"></script>
+    <script src="js/reports.js"></script>
+</body>
+</html>
